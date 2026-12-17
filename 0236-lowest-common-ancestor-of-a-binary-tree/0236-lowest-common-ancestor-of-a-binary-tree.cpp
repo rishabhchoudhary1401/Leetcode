@@ -9,37 +9,15 @@
  */
 class Solution {
 public:
-    bool search(TreeNode* root, TreeNode* n , vector<TreeNode*> &path){
-        if(root == NULL) return false;
-        path.push_back(root);
-
-        if(root->val == n->val) return true;
-        bool isLeft = search(root->left, n, path);
-        bool isRight = search(root->right, n, path);
-        if(isLeft || isRight) return true;
-
-        path.pop_back();
-        return false;
-
-    }
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        vector <TreeNode*> path1;
-        vector <TreeNode*> path2;
+        if(root==NULL) return NULL;
+        if(root->val == p->val || root->val == q->val) return root;
 
-        bool pAvl = search(root, p, path1);
-        bool qAvl = search(root, q, path2);
+        TreeNode* l = lowestCommonAncestor(root->left, p, q);
+        TreeNode* r = lowestCommonAncestor(root->right, p, q);
 
-        if(!pAvl || ! qAvl) return NULL;
-        int idx = min(path1.size(), path2.size());
-        TreeNode* ans = root;
-        for(int i=0; i<idx; i++){
-            if(path1[i] == path2[i]){
-                ans = path1[i];
-            }
-            else break;
-        }
-        return ans;
-
+        if(l!=NULL && r!= NULL) return root;
+        return l==NULL? r:l;
     }
 };
 
