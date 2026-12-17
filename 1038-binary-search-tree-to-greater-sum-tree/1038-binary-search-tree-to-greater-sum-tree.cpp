@@ -11,44 +11,23 @@
  */
 class Solution {
 public:
+    int sum = 0;
 
-    void Nodes(TreeNode* root, vector<int>& nodes){
-        if(root == NULL) return;
-        int curr = root->val;
-        nodes.push_back(curr);
-        Nodes(root->left, nodes);
-        Nodes(root->right, nodes);
-        return;
-    }
-
-    void transform(TreeNode* root, vector<int>nodes){
+    void solve(TreeNode* root){
         if(root==NULL) return;
-
         int curr = root->val;
-        int idx = 0;
-        for(int i=0; i<nodes.size(); i++){
-            if(nodes[i]<=curr) idx = i;
-        }
-        int sum = 0;
-        for(int i=idx; i<nodes.size(); i++){
-            sum+=nodes[i];
-        }
+        
+        solve(root->right);
+        sum+=curr;
         root->val = sum;
-        transform(root->left, nodes);
-        transform(root->right, nodes);
-        return;
+        solve(root->left);
 
+        return;
     }
 
     TreeNode* bstToGst(TreeNode* root) {
-        vector <int> nodes;
-        Nodes(root, nodes);
-
-        sort(nodes.begin(), nodes.end());
-
-        transform(root, nodes);
+        solve(root);
         return root;
-
     }
 };
 
