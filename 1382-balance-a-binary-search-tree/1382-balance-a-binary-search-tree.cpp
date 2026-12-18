@@ -13,15 +13,15 @@ class Solution {
 public:
     void Inorder(TreeNode* root, vector<int> &inorder){
         if(root == NULL) return;
-        vector<int>l;
-        vector<int>r;
-        Inorder(root->left, l);
-        inorder.insert(inorder.end() , l.begin(), l.end());
+        //vector<int>l;
+        //vector<int>r;
+        Inorder(root->left, inorder);
+        //inorder.insert(inorder.end() , l.begin(), l.end());
         
         inorder.push_back(root->val);
 
-        Inorder(root->right, r);
-        inorder.insert(inorder.end(), r.begin(), r.end());
+        Inorder(root->right, inorder);
+        //inorder.insert(inorder.end(), r.begin(), r.end());
 
         return;
 
