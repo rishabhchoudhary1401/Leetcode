@@ -11,25 +11,20 @@
  */
 class Solution {
 public:
-    vector<int> inorder(TreeNode* root){
-        vector<int> toReturn;
-        if(root==NULL)return toReturn;
-
-        vector<int> l = inorder(root->left);
-        vector<int> r = inorder(root->right);
-        toReturn.insert(toReturn.end(), l.begin(), l.end());
-        toReturn.push_back(root->val);
-        toReturn.insert(toReturn.end(), r.begin(), r.end());
-        return toReturn;
-    }
+    long long prev = LLONG_MIN;
     bool isValidBST(TreeNode* root) {
-        vector<int> inOrder = inorder(root);
-        long long prev = LLONG_MIN;
-        for(int i=0; i<inOrder.size(); i++){
-            if(prev>=inOrder[i]) return false;
-            prev = inOrder[i];
-        }
+        if(root == NULL) return true;
+
+        bool isLeftValid = isValidBST(root->left);
+        if(!isLeftValid) return false;
+
+        if(root->val<=prev) return false;
+        prev = root->val;
+        bool isRightValid = isValidBST(root->right);
+        if(!isRightValid) return false;
+
         return true;
+        
     }
 };
 
