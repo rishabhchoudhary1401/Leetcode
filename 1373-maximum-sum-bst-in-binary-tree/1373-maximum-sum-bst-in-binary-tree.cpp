@@ -25,30 +25,30 @@ public:
 
  };
 
-Info* largeSum(TreeNode* root, int &maxSum){
+Info largeSum(TreeNode* root, int &maxSum){
 
-    if(root==NULL) return new Info(true, INT_MAX, INT_MIN, 0);
+    if(root==NULL) return Info(true, INT_MAX, INT_MIN, 0);
 
-    Info* leftInfo =largeSum(root->left, maxSum);
-    Info* rightInfo =largeSum(root->right, maxSum);
+    Info leftInfo =largeSum(root->left, maxSum);
+    Info rightInfo =largeSum(root->right, maxSum);
 
-    int sum = leftInfo->sum + rightInfo->sum + root->val;
+    int sum = leftInfo.sum + rightInfo.sum + root->val;
     
 
     bool isBst = false;
-    int max = rightInfo->max;
-    int min = leftInfo->min;
+    int max = rightInfo.max;
+    int min = leftInfo.min;
 
     if(min>root->val) min = root->val;
     
     if(max<root->val) max = root->val;
 
-    if(leftInfo->isBst && rightInfo->isBst && root->val>leftInfo->max && rightInfo->min>root->val){
+    if(leftInfo.isBst && rightInfo.isBst && root->val>leftInfo.max && rightInfo.min>root->val){
         isBst = true;
         if(sum>maxSum) maxSum = sum;
     }
 
-    return new Info(isBst, min, max, sum);
+    return Info(isBst, min, max, sum);
 
 }
 class Solution {
@@ -56,7 +56,7 @@ public:
     int maxSumBST(TreeNode* root) {
         int maxSum = 0;
         if(root==NULL) return 0;
-        Info* Root = largeSum(root, maxSum);
+        Info Root = largeSum(root, maxSum);
         return maxSum;
     }
 };
