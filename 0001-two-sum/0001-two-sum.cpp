@@ -1,15 +1,21 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        vector <int> twoSum;
-        for(int i=0; i<nums.size(); i++){
-            for(int j = i+1; j<nums.size(); j++){
-                if(nums[i] + nums[j] == target){
-                    twoSum.push_back(i);
-                    twoSum.push_back(j);
-                }
+        unordered_map<int, int> mp;
+        vector<int>ans;
+        for(int i=0; i < nums.size(); i++){
+            int t = target - nums[i];
+            if(mp.find(t)!=mp.end()){
+                ans.push_back(mp[t]);
+                ans.push_back(i);
+                return ans;
             }
+            mp[nums[i]] = i;
         }
-        return twoSum;
+        return ans;
     }
 };
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
